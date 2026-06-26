@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Party Cards 18+</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle at top, #1a001f, #000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+h1 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+#counter {
+    position: absolute;
+    top: 20px;
+    color: gold;
+    opacity: 0.8;
+}
+
+.card {
+    width: 340px;
+    min-height: 420px;
+    background: linear-gradient(145deg, #111, #222);
+    border: 2px solid gold;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.card.flip {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px gold;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="counter">Pozostałe karty: 0</div>
+
+<h1>🎴 Party Cards 18+</h1>
+
+<div class="card" id="card">Kliknij „Losuj kartę” 🎲</div>
+
+<button onclick="drawCard()">Losuj kartę</button>
+
+<script>
+
+const questions = [
+"Co pierwsze zauważasz u atrakcyjnej osoby?",
+"Kto zrobił na Tobie największe wrażenie?",
+"Co Cię najbardziej przyciąga?",
+"Czy wierzysz w chemię od pierwszego spojrzenia?",
+"Jaki jest Twój typ?",
+"Co jest dla Ciebie red flagiem?",
+"Czy łatwo się zakochujesz?",
+"Co najbardziej kręci Cię w osobowości?",
+"Kto w tej grupie ma najlepszą energię?",
+"Co sprawia, że ktoś jest dla Ciebie wyjątkowy?",
+"Najbardziej niezręczna randka?",
+"Czy lubisz flirtować czy Cię to krępuje?",
+"Co jest Twoim największym „soft spot”?",
+"Jaki komplement działa na Ciebie najmocniej?",
+"Czy zdarzyło Ci się zakochać szybko?"
+];
+
+const dares = [
+"Powiedz komuś szczery komplement patrząc w oczy.",
+"Utrzymaj kontakt wzrokowy z kimś 20 sekund.",
+"Zrób swój najlepszy flirtujący uśmiech 😏",
+"Opowiedz lekką, wstydliwą historię.",
+"Zmień miejsce z osobą, która Cię ciekawi.",
+"Powiedz kto ma najlepszy vibe w grupie.",
+"Zrób mini flirt do wybranej osoby.",
+"Przez 30 sekund mów jakbyś był/a na randce.",
+"Powiedz coś bardzo miłego każdemu.",
+"Udawaj, że jesteś na pierwszej randce.",
+"Zadzwoń do kogoś i powiedz „myślałem/am o Tobie”."
+];
+
+const spicy = [
+"Powiedz, kto tutaj najbardziej Cię intryguje (na luzie).",
+"Co w kimś najbardziej przyciąga Twoją uwagę fizycznie?",
+"Opisz swój idealny typ w 3 słowach.",
+"Kto w tej grupie ma największy urok?",
+"Co jest dla Ciebie najbardziej „hot” w zachowaniu drugiej osoby?",
+"Czy bardziej kręci Cię pewność siebie czy tajemniczość?",
+"Z kim poszedłbyś/poszłabyś na randkę w ciemno?",
+"Co najbardziej działa na Ciebie w flirtowaniu?",
+"Jaki komplement jest dla Ciebie najbardziej „niebezpieczny” (robi wrażenie)?",
+"Czy bardziej lubisz powoli budowaną chemię czy natychmiastową?"
+];
+
+let used = [];
+let deck = [];
+
+function buildDeck() {
+    deck = [
+        ...questions.map(t => ({type:"question", text:t})),
+        ...dares.map(t => ({type:"dare", text:t})),
+        ...spicy.map(t => ({type:"spicy", text:t}))
+    ];
+}
+
+buildDeck();
+updateCounter();
+
+function updateCounter() {
+    document.getElementById("counter").innerText =
+        "Pozostałe karty: " + (deck.length - used.length);
+}
+
+function drawCard() {
+    const card = document.getElementById("card");
+
+    if (used.length >= deck.length) {
+        used = [];
+        buildDeck();
+    }
+
+    let index;
+    do {
+        index = Math.floor(Math.random() * deck.length);
+    } while (used.includes(index));
+
+    used.push(index);
+    let result = deck[index];
+
+    card.classList.remove("flip");
+
+    setTimeout(() => {
+        let prefix =
+            result.type === "question" ? "❓ PYTANIE"
+            : result.type === "dare" ? "🎯 WYZWANIE"
+            : "🔥 ISKRA";
+
+        card.innerHTML = prefix + "<br><br>" + result.text;
+        card.classList.add("flip");
+        updateCounter();
+    }, 120);
+}
+
+</script>
+
+</body>
+</html>
